@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Duba Amsa — @YAHYABAWASA Kalaman Soyayya</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#9c1c4d" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<style>
+  .wrap { max-width: 540px; margin: -34px auto 0; padding: 0 20px 60px; position: relative; z-index: 2; }
+  .back-link { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+
+  .search-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; margin-bottom: 24px; border-top: 3px solid var(--gold); position: relative; }
+.search-card::after { content: '♥'; position: absolute; top: 16px; right: 20px; color: var(--gold); opacity: 0.2; font-size: 0.9rem; }
+  .search-card h1 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 4px; color: var(--wine-deep); }
+  .search-card .sub { color: #8a7268; font-size: 0.85rem; margin-bottom: 16px; }
+  .search-row { display: flex; gap: 10px; }
+  .search-card input { flex: 1; padding: 12px 14px; border: 1px solid #e9dcd2; border-radius: 8px; font-family: inherit; font-size: 0.92rem; }
+  .search-card input:focus { outline: none; border-color: var(--gold); }
+  .btn-primary { background: var(--wine); color: var(--white); border: none; padding: 12px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; white-space: nowrap; box-shadow: 0 6px 16px rgba(122,31,61,0.25); }
+  .btn-primary:hover { background: var(--wine-light); }
+
+  .msg-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 22px; margin-bottom: 16px; border-left: 4px solid var(--gold); }
+  .msg-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #a89890; font-weight: 700; margin-bottom: 8px; }
+  .msg-text { font-size: 0.98rem; margin-bottom: 6px; line-height: 1.5; }
+  .msg-audio { width: 100%; margin-top: 8px; }
+  .voice-bubble { display: flex; align-items: center; gap: 10px; background: var(--paper); border-radius: 999px; padding: 8px 14px 8px 8px; margin-top: 8px; }
+  .voice-play-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--wine); color: var(--white); border: none; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+  .voice-wave { flex: 1; display: flex; align-items: center; gap: 3px; height: 22px; }
+  .voice-wave span { width: 3px; background: var(--wine-light); border-radius: 2px; opacity: 0.55; display: inline-block; }
+  .voice-wave.playing span { animation: waveBounce 0.9s ease-in-out infinite; opacity: 1; }
+  .voice-wave span:nth-child(odd) { animation-delay: 0.15s; }
+  @keyframes waveBounce { 0%,100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+  .voice-duration { font-size: 0.75rem; color: #8a7268; flex-shrink: 0; min-width: 32px; }
+  .reply-box { background: linear-gradient(160deg, #fbf5ee, #f5e8dc); border-radius: 10px; padding: 16px; margin-top: 16px; border-left: 3px solid var(--wine); }
+  .reply-box .msg-label { color: var(--wine); display: flex; align-items: center; gap: 5px; }
+  .status-pending { display: flex; align-items: center; gap: 6px; color: #b8860b; font-size: 0.85rem; margin-top: 14px; background: #fdf3e0; padding: 10px 12px; border-radius: 8px; }
+  .msg-date { font-size: 0.72rem; color: #b8a89e; margin-top: 10px; }
+  .empty-state { text-align: center; color: #a89890; padding: 30px 10px; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <span class="floating-heart fh1">♥</span>
+  <span class="floating-heart fh2">♥</span>
+  <span class="floating-heart fh3">♥</span>
+  <span class="floating-heart fh4">♥</span>
+  <div class="header-inner">
+    <a href="index.html" class="back-link">← Koma Baya</a>
+    <div class="brand">
+      <span class="heart-mark">♥</span>
+      <span class="brand-text">Duba <em>Amsar Ku</em></span>
+    </div>
+    <p class="tagline">Bincika sakonninku da amsoshin da aka bayar</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="search-card">
+    <h1>Bincika ta Lambar Waya</h1>
+    <p class="sub">Shigar da lambar wayar da ka yi amfani da ita lokacin turawa</p>
+    <form id="searchForm" class="search-row">
+      <input type="tel" id="phoneInput" placeholder="080..." required />
+      <button type="submit" class="btn-primary">Duba</button>
+    </form>
+  </div>
+
+  <div id="messagesResult"></div>
+</div>
+
+<script src="voice-player.js"></script>
+<script>
+document.getElementById('searchForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const phone = document.getElementById('phoneInput').value.trim();
+  const resultEl = document.getElementById('messagesResult');
+  resultEl.innerHTML = '<p class="empty-state">Ana bincike...</p>';
+
+  try {
+    const res = await fetch(`/api/messages/mine/${encodeURIComponent(phone)}`);
+    const messages = await res.json();
+
+    if (messages.length === 0) {
+      resultEl.innerHTML = '<p class="empty-state">Ba a samu wani sako da wannan lamba ba.</p>';
+      return;
+    }
+
+    resultEl.innerHTML = messages.map(m => `
+      <div class="msg-card">
+        <div class="msg-label">💌 Sakonka</div>
+        ${m.text ? `<p class="msg-text">${escapeHtml(m.text)}</p>` : ''}
+        ${m.image_url ? `<img class="msg-image" src="${m.image_url}" alt="Hoto" onclick="window.open('${m.image_url}','_blank')" />` : ''}
+        ${m.audio_url ? renderVoiceBubble(m.audio_url) : ''}
+        <div class="msg-date">${formatDate(m.created_at)}</div>
+        ${m.status === 'replied' ? `
+          <div class="reply-box">
+            <div class="msg-label">✦ Amsar Admin</div>
+            ${m.admin_reply ? `<p class="msg-text">${escapeHtml(m.admin_reply)}</p>` : ''}
+            ${m.admin_reply_audio_url ? renderVoiceBubble(m.admin_reply_audio_url) : ''}
+          </div>
+        ` : `<p class="status-pending">⏳ Ana jira amsa daga admin...</p>`}
+      </div>
+    `).join('');
+  } catch (err) {
+    resultEl.innerHTML = '<p class="empty-state">An kasa bincike. Sake gwadawa.</p>';
+  }
+});
+
+function formatDate(d) { return new Date(d).toLocaleDateString('ha', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+function escapeHtml(str) { const div = document.createElement('div'); div.textContent = str; return div.innerHTML; }
+
+/* ---- WhatsApp-style voice bubble ---- */
+let voiceBubbleCounter = 0;
+function renderVoiceBubble(url) {
+  const id = `vb-${voiceBubbleCounter++}`;
+  const bars = Array.from({ length: 18 }, () => `<span style="height:${6 + Math.random() * 14}px"></span>`).join('');
+  return `
+    <div class="voice-bubble" data-id="${id}">
+      <button type="button" class="voice-play-btn" data-play="${id}">▶</button>
+      <div class="voice-wave" id="wave-${id}">${bars}</div>
+      <span class="voice-duration" id="dur-${id}">0:00</span>
+      <audio id="audio-${id}" src="${url}" preload="metadata" style="display:none"></audio>
+    </div>
+  `;
+}
+function formatDuration(s) {
+  if (!isFinite(s) || s < 0) return '0:00';
+  s = Math.floor(s);
+  return `${Math.floor(s / 60)}:${(s % 60).toString().padStart(2, '0')}`;
+}
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.voice-play-btn');
+  if (!btn) return;
+  const id = btn.dataset.play;
+  const audio = document.getElementById(`audio-${id}`);
+  const wave = document.getElementById(`wave-${id}`);
+  const dur = document.getElementById(`dur-${id}`);
+  if (!audio) return;
+
+  document.querySelectorAll('audio[id^="audio-"]').forEach(a => {
+    if (a !== audio && !a.paused) {
+      a.pause();
+      const otherId = a.id.replace('audio-', '');
+      const otherBtn = document.querySelector(`[data-play="${otherId}"]`);
+      const otherWave = document.getElementById(`wave-${otherId}`);
+      if (otherBtn) otherBtn.textContent = '▶';
+      if (otherWave) otherWave.classList.remove('playing');
+    }
+  });
+
+  if (audio.paused) {
+    audio.play();
+    btn.textContent = '⏸';
+    wave.classList.add('playing');
+  } else {
+    audio.pause();
+    btn.textContent = '▶';
+    wave.classList.remove('playing');
+  }
+
+  audio.ontimeupdate = () => { if (dur) dur.textContent = formatDuration(audio.currentTime); };
+  audio.onended = () => { btn.textContent = '▶'; wave.classList.remove('playing'); dur.textContent = formatDuration(audio.duration || 0); };
+  audio.onloadedmetadata = () => { if (dur && audio.currentTime === 0) dur.textContent = formatDuration(audio.duration); };
+});
+</script>
+</body>
+</html>
